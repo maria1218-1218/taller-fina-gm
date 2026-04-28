@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Configuración básica del documento HTML. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Sistema Operativo</title>
+
+    <!-- Carga el punto de entrada del frontend administrado por Vite. -->
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <!-- Contenedor principal que divide la aplicación en barra lateral y área de trabajo. -->
+    <div class="app-shell">
+      <!-- Barra lateral con identidad del proyecto, navegación y resumen del sistema. -->
+      <aside class="sidebar">
+        <p class="eyebrow">Laboratorio de Sistemas</p>
+        <h1>Mini Sistema Operativo</h1>
+        <p class="lead">
+          Implementación educativa con explorador de archivos, gestión de procesos, shell básica e
+          información del sistema en una sola interfaz.
+        </p>
+
+        <!-- Tarjeta que informa si la aplicación corre en Electron o en modo navegador. -->
+        <div class="runtime-card">
+          <span id="runtime-badge" class="runtime-pill">Preparando entorno</span>
+          <p id="runtime-detail" class="runtime-detail">Conectando la interfaz con el sistema.</p>
+        </div>
+
+        <!-- Menú principal para cambiar entre los cuatro módulos del taller. -->
+        <nav class="module-nav" aria-label="Módulos del sistema">
+          <button class="nav-button is-active" data-section="explorer" type="button">
+            Explorador de Archivos
+          </button>
+          <button class="nav-button" data-section="processes" type="button">Gestión de Procesos</button>
+          <button class="nav-button" data-section="shell" type="button">Shell Educativa</button>
+          <button class="nav-button" data-section="info" type="button">Información del Sistema</button>
+        </nav>
+
+        <!-- Panel lateral con datos resumidos del usuario, sistema y ruta actual. -->
+        <dl class="status-panel compact-panel">
+          <div>
+            <dt>Usuario</dt>
+            <dd id="sidebar-user">-</dd>
+          </div>
+          <div>
+            <dt>Sistema</dt>
+            <dd id="sidebar-os">-</dd>
+          </div>
+          <div>
+            <dt>Ruta base</dt>
+            <dd id="sidebar-path">-</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <!-- Área de trabajo donde se muestran los módulos y mensajes globales. -->
+      <main class="workspace">
+        <!-- Encabezado común que cambia el título según el módulo activo. -->
+        <header class="workspace-header">
+          <div>
+            <p class="workspace-kicker">Taller de laboratorio</p>
+            <h2 id="section-title">Explorador de Archivos</h2>
+          </div>
+          <div id="global-message" class="banner hidden"></div>
+        </header>
+
+        <!-- Módulo A: Explorador de archivos. -->
+        <section id="section-explorer" class="module-panel is-active">
+          <div class="panel-heading">
+            <div>
+              <h3>Directorio actual</h3>
+              <p>Lista archivos y carpetas, refresca el contenido y sube niveles en la jerarquía.</p>
+            </div>
+            <div class="action-row">
+              <button id="go-up" type="button">Subir nivel</button>
+              <button id="refresh-dir" type="button">Refrescar</button>
+            </div>
+          </div>
+
+          <div class="path-strip" id="current-path">-</div>
+          <p class="panel-meta" id="directory-meta">Cargando contenido...</p>
+          <div id="empty-directory" class="empty-state hidden">La carpeta está vacía.</div>
+          <div id="file-list" class="file-list"></div>
+        </section>
+
+        <!-- Módulo B: Gestión de procesos. -->
+        <section id="section-processes" class="module-panel hidden-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Procesos activos</h3>
+              <p>Consulta los procesos del sistema, selecciona un PID y finalízalo desde la interfaz.</p>
+            </div>
+            <div class="action-row">
+              <button id="refresh-processes" type="button">Actualizar procesos</button>
+            </div>
+          </div>
+
+          <div class="process-toolbar">
+            <input id="pid-input" type="number" min="0" placeholder="Ingresa un PID" />
+            <button id="kill-process" type="button">Finalizar proceso</button>
+          </div>
+
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th>PID</th>
+                  <th>Nombre</th>
+                  <th>Memoria</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="process-list"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Módulo C: Shell educativa. -->
+        <section id="section-shell" class="module-panel hidden-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Shell educativa</h3>
+              <p>Ejecuta comandos básicos permitidos: ls, dir, pwd y echo.</p>
+            </div>
+          </div>
+
+          <form id="shell-form" class="shell-form">
+            <input id="shell-input" type="text" placeholder="Escribe un comando" autocomplete="off" />
+            <button type="submit">Ejecutar</button>
+          </form>
+
+          <p class="panel-meta">La salida se ejecuta sobre la ruta activa del explorador.</p>
+          <pre id="shell-output" class="terminal-output">Esperando comandos...</pre>
+        </section>
+
+        <!-- Módulo D: Información del sistema. -->
+        <section id="section-info" class="module-panel hidden-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Información del sistema</h3>
+              <p>Muestra el usuario actual, el sistema operativo y el espacio disponible en disco.</p>
+            </div>
+            <div class="action-row">
+              <button id="refresh-info" type="button">Actualizar información</button>
+            </div>
+          </div>
+
+          <div id="info-grid" class="info-grid"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,475 @@
+/* Variables globales de color, tipografía y tokens visuales de la interfaz. */
+:root {
+  color: #172033;
+  background:
+    radial-gradient(circle at top left, rgba(222, 169, 78, 0.28), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(35, 92, 178, 0.18), transparent 30%),
+    linear-gradient(135deg, #efe7d5 0%, #dfe7f1 100%);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  --paper: rgba(255, 255, 255, 0.76);
+  --panel: rgba(255, 255, 255, 0.86);
+  --border: rgba(23, 32, 51, 0.1);
+  --accent: #2458b4;
+  --accent-dark: #163e82;
+  --ink-soft: #5f6c82;
+  --success: #1b7f47;
+  --error: #a63d40;
+}
+
+/* Asegura que el modelo de caja sea consistente en todos los elementos. */
+* {
+  box-sizing: border-box;
+}
+
+/* Reinicia márgenes generales y garantiza que la aplicación ocupe toda la altura visible. */
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  color: inherit;
+}
+
+/* Hereda la tipografía en controles para mantener consistencia visual. */
+button,
+input {
+  font: inherit;
+}
+
+/* Estilo base de botones principales y secundarios dentro de tablas. */
+button,
+.inline-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.86rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 140ms ease, opacity 140ms ease, background 140ms ease;
+}
+
+/* Retroalimentación visual cuando el botón está disponible y recibe interacción. */
+button:hover:not(:disabled),
+.inline-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--accent-dark);
+}
+
+/* Apariencia de controles deshabilitados. */
+button:disabled,
+.inline-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Campo de entrada reutilizado en procesos y shell. */
+input {
+  width: 100%;
+  border: 1px solid rgba(36, 88, 180, 0.16);
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.86);
+  color: inherit;
+}
+
+/* Distribución principal: barra lateral fija y área de contenido flexible. */
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(310px, 380px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Estilo visual de la barra lateral. */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: rgba(248, 244, 234, 0.68);
+  backdrop-filter: blur(18px);
+  border-right: 1px solid var(--border);
+}
+
+/* Etiquetas pequeñas de contexto del laboratorio. */
+.eyebrow,
+.workspace-kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: #8f5b19;
+}
+
+/* Limpia márgenes por defecto en los títulos y párrafos principales. */
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Jerarquía tipográfica principal del nombre del proyecto. */
+h1 {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 0.95;
+}
+
+/* Título del módulo activo dentro del área de trabajo. */
+h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1;
+}
+
+/* Títulos internos de cada módulo. */
+h3 {
+  font-size: 1.35rem;
+}
+
+/* Color secundario para textos de apoyo y descripciones. */
+.lead,
+.panel-heading p,
+.runtime-detail,
+.panel-meta {
+  color: var(--ink-soft);
+}
+
+/* Tarjetas reutilizadas en el resumen lateral y en los módulos. */
+.runtime-card,
+.status-panel,
+.module-panel {
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+  background: var(--panel);
+  box-shadow: 0 18px 60px rgba(28, 36, 52, 0.09);
+}
+
+/* Espaciado interno específico de la tarjeta de runtime. */
+.runtime-card {
+  padding: 1rem;
+}
+
+/* Insignia que distingue el modo de ejecución de la aplicación. */
+.runtime-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(27, 127, 71, 0.12);
+  color: var(--success);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Variante visual cuando la app se está mostrando en navegador y no en Electron. */
+.runtime-preview {
+  background: rgba(166, 61, 64, 0.12);
+  color: var(--error);
+}
+
+/* Menú vertical de acceso a módulos. */
+.module-nav {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Botones del menú lateral en estado normal. */
+.nav-button {
+  justify-content: flex-start;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.72);
+  color: #1d2f4a;
+  border: 1px solid rgba(36, 88, 180, 0.1);
+}
+
+/* Resalta el módulo actualmente seleccionado. */
+.nav-button.is-active {
+  background: #17376f;
+  color: #fff;
+}
+
+/* Panel de resumen del usuario, sistema y ruta actual. */
+.status-panel {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1rem;
+}
+
+/* Organiza cada dato del resumen en columna. */
+.status-panel div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Etiqueta del campo informativo. */
+.status-panel dt {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Valor del campo informativo. */
+.status-panel dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+/* Contenedor principal de los módulos. */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+/* Encabezado superior del área de trabajo. */
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Banda de mensajes globales para información, éxito o error. */
+.banner {
+  max-width: 420px;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+}
+
+/* Estilo del mensaje informativo. */
+.banner-info {
+  background: rgba(36, 88, 180, 0.12);
+  border-color: rgba(36, 88, 180, 0.16);
+}
+
+/* Estilo del mensaje de éxito. */
+.banner-success {
+  background: rgba(27, 127, 71, 0.12);
+  border-color: rgba(27, 127, 71, 0.16);
+}
+
+/* Estilo del mensaje de error. */
+.banner-error {
+  background: rgba(166, 61, 64, 0.12);
+  border-color: rgba(166, 61, 64, 0.18);
+}
+
+/* Tarjeta base para cada módulo del sistema. */
+.module-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+/* Oculta elementos o paneles que no deben mostrarse. */
+.hidden,
+.hidden-panel {
+  display: none;
+}
+
+/* Fuerza a mostrar el módulo activo. */
+.module-panel.is-active {
+  display: flex;
+}
+
+/* Cabecera interna de cada módulo con título y acciones. */
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Filas horizontales de botones y formularios de acción. */
+.action-row,
+.process-toolbar,
+.shell-form {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Componentes con apariencia de tarjeta liviana dentro del contenido. */
+.path-strip,
+.terminal-output,
+.table-shell,
+.empty-state,
+.file-row {
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+/* Espaciado interno para la ruta actual y los estados vacíos. */
+.path-strip,
+.empty-state {
+  padding: 0.95rem 1rem;
+}
+
+/* Contenedor del listado de archivos y carpetas. */
+.file-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Fila clicable de cada elemento del explorador. */
+.file-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(120px, 280px);
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  color: inherit;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* Insignia que marca si la entrada es directorio o archivo. */
+.file-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(36, 88, 180, 0.12);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Nombre principal del archivo o carpeta. */
+.file-name {
+  font-weight: 700;
+}
+
+/* Ruta completa del elemento seleccionado. */
+.file-path {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  word-break: break-word;
+}
+
+/* Contenedor con scroll para la tabla de procesos. */
+.table-shell {
+  overflow: auto;
+}
+
+/* Tabla principal del módulo de gestión de procesos. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Celdas y cabeceras de la tabla. */
+th,
+td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid rgba(23, 32, 51, 0.08);
+  text-align: left;
+}
+
+/* Indica que cada fila puede seleccionarse. */
+tbody tr {
+  cursor: pointer;
+}
+
+/* Resalta una fila cuando el usuario pasa el puntero por encima. */
+tbody tr:hover {
+  background: rgba(36, 88, 180, 0.05);
+}
+
+/* Variante compacta de botón para acciones dentro de la tabla. */
+.inline-button {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* Consola visual donde se imprime la salida de la shell educativa. */
+.terminal-output {
+  min-height: 280px;
+  margin: 0;
+  padding: 1.15rem;
+  overflow: auto;
+  background: #101827;
+  color: #d7e5ff;
+  font-family: Consolas, Monaco, monospace;
+  white-space: pre-wrap;
+}
+
+/* Rejilla de tarjetas para la información del sistema. */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Tarjeta individual con un dato del sistema operativo. */
+.info-card {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+/* Etiqueta secundaria dentro de cada tarjeta informativa. */
+.info-card p {
+  color: var(--ink-soft);
+}
+
+/* Valor principal mostrado en cada tarjeta informativa. */
+.info-card strong {
+  font-size: 1.05rem;
+}
+
+/* Ajustes responsivos para pantallas medianas. */
+@media (max-width: 1200px) {
+  .file-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .file-path {
+    grid-column: 2;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Ajustes responsivos para pantallas pequeñas o móviles. */
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-header,
+  .panel-heading,
+  .action-row,
+  .process-toolbar,
+  .shell-form {
+    flex-direction: column;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .file-row {
+    grid-template-columns: 1fr;
+  }
+
+  .file-path {
+    grid-column: auto;
+  }
+}
